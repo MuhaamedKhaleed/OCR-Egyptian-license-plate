@@ -2,6 +2,8 @@
 
 YOLO-based reading of Egyptian license plates: a public plate detector for localization plus a character-recognition model you train yourself, with a small tested decoding package and CLI. Output is UTF-8 JSON with `letters` and `numbers`, plus optional per-character box annotation.
 
+**Live demo (free, may take a minute to wake up):** https://egyptian-plate-reader-demo-eksfqeia4dqpr6pmdat9no.streamlit.app/ . The demo uses the checkpoint published for demo use at https://huggingface.co/muhamedkhaleed/egyptian-plate-reader . Same limits as below: in-sample-leaning, not held-out accuracy.
+
 ## Results (honest)
 
 - **Plate localization works from a fresh clone today** using a pinned, hash-checked public detector (`omasayeddd/egyptian-license-plate-detector`, MIT): see the quickstart. This returns plate boxes, not characters.
