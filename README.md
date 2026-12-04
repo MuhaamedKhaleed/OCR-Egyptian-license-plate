@@ -2,12 +2,10 @@
 
 YOLO-based reading of Egyptian license plates: a public plate detector for localization plus a character-recognition model you train yourself, with a small tested decoding package and CLI. Output is UTF-8 JSON with `letters` and `numbers`, plus optional per-character box annotation.
 
-**Live demo (free, may take a minute to wake up):** https://egyptian-plate-reader-demo-eksfqeia4dqpr6pmdat9no.streamlit.app/ . The demo uses the checkpoint published for demo use at https://huggingface.co/muhamedkhaleed/egyptian-plate-reader . Same limits as below: in-sample-leaning, not held-out accuracy.
-
 ## Results (honest)
 
 - **Plate localization works from a fresh clone today** using a pinned, hash-checked public detector (`omasayeddd/egyptian-license-plate-detector`, MIT): see the quickstart. This returns plate boxes, not characters.
-- **Character reading requires training your own model** on data you are allowed to use. The maintainer's trained checkpoint works with this code. It is public on Hugging Face (https://huggingface.co/muhamedkhaleed/egyptian-plate-reader) for the live demo only; it is not a general release, and no weights are stored in this GitHub repo.
+- **Character reading requires training your own model** on data you are allowed to use. The maintainer's original trained checkpoint works with this code but is private and not published.
 - A recorded 15-epoch training run (free Kaggle CPU/GPU, `docs/kaggle-real-data-verification.md`) read 119/238 plate-crop-style test images exactly right in direct mode, and 126/170 full vehicle photos in `--auto-crop` mode. **Valid/test images overlap the training photos, so these are in-sample-leaning numbers, not held-out OCR accuracy.** No held-out plate-level accuracy has been measured.
 - The pre-cleanup notebook reported detection validation mAP@0.5 ~0.886 and mAP@0.5:0.95 ~0.543 on 341 images. These were not rerun and are detection metrics, not recognition accuracy. No "94% recognition" claim is made.
 - Offline package tests and CPU inference with the original checkpoint are verified; a synthetic-plates plumbing demo trains and reads end to end but does not read real plates (3/21 characters synthetic-to-real, `docs/synthetic500.md`).
@@ -35,10 +33,16 @@ Modes: for full vehicle photos use `--auto-crop`; for images that are already pl
 
 ## Limits
 
-- Weights are published on Hugging Face for the demo only (not a general release, none in this repo); no fetched dataset. A free hosted demo exists (see top). Single-crop mode does not establish legal plate validity; every detected plate box is returned, including false positives.
+- No fetched dataset. Reader weights are published only on Hugging Face for demo use, not in this repository. Single-crop mode does not establish legal plate validity; every detected plate box is returned, including false positives.
 - Arabic aliases were reviewed against original training annotations, but recognition errors remain.
 - Verified on Linux; the CI container is a CLI smoke image without Ultralytics or weights and does not validate real OCR inference. Free hosted CI only, no published artifacts.
 - Ultralytics 8.3.0 is AGPL-3.0 with its own model-licensing conditions; this repository's MIT notice does not override them (`docs/provenance.md`).
+
+## Hosted demo (weights for demo use)
+
+A free Streamlit demo runs the maintainer's character reader on top of a public plate detector: https://egyptian-plate-reader-demo-eksfqeia4dqpr6pmdat9no.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/egyptian-plate-reader-demo). The reader weights are hosted for demo use only at https://huggingface.co/muhamedkhaleed/egyptian-plate-reader. The demo first finds the plate with `Koushim/yolov8-license-plate-detection` (MIT, loaded at runtime from Hugging Face), crops it, then reads it. If no plate box is found, it reads the whole image.
+
+Honest check of this pipeline: 38 clear front or rear photos of Egyptian cars from the public Kaggle set "Egyptian Cars Plates" (Apache-2.0). The detector boxed the right plate in 29, found no box in 3, and boxed a wrong object (badge, logo) in 6. The reader then read the whole plate exactly right in about 8. The test set is front and rear views by design (the intended camera setup); side views, small, dark or far plates mostly fail. These photos may overlap the reader's training data, so the numbers are optimistic, not held-out accuracy. The reader outputs characters in right-to-left logical order; the demo shows the number in printed left-to-right order.
 
 ## Security note
 
