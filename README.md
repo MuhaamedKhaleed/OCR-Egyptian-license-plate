@@ -7,7 +7,7 @@ YOLO-based reading of Egyptian license plates: a public plate detector for local
 ## Results (honest)
 
 - **Plate localization works from a fresh clone today** using a pinned, hash-checked public detector (`omasayeddd/egyptian-license-plate-detector`, MIT): see the quickstart. This returns plate boxes, not characters.
-- **Character reading requires training your own model** on data you are allowed to use. The maintainer's original trained checkpoint works with this code but is private and not published.
+- **Character reading requires training your own model** on data you are allowed to use. The maintainer's trained checkpoint works with this code. It is public on Hugging Face (https://huggingface.co/muhamedkhaleed/egyptian-plate-reader) for the live demo only; it is not a general release, and no weights are stored in this GitHub repo.
 - A recorded 15-epoch training run (free Kaggle CPU/GPU, `docs/kaggle-real-data-verification.md`) read 119/238 plate-crop-style test images exactly right in direct mode, and 126/170 full vehicle photos in `--auto-crop` mode. **Valid/test images overlap the training photos, so these are in-sample-leaning numbers, not held-out OCR accuracy.** No held-out plate-level accuracy has been measured.
 - The pre-cleanup notebook reported detection validation mAP@0.5 ~0.886 and mAP@0.5:0.95 ~0.543 on 341 images. These were not rerun and are detection metrics, not recognition accuracy. No "94% recognition" claim is made.
 - Offline package tests and CPU inference with the original checkpoint are verified; a synthetic-plates plumbing demo trains and reads end to end but does not read real plates (3/21 characters synthetic-to-real, `docs/synthetic500.md`).
@@ -35,7 +35,7 @@ Modes: for full vehicle photos use `--auto-crop`; for images that are already pl
 
 ## Limits
 
-- No published weights, no fetched dataset, no hosted demo. Single-crop mode does not establish legal plate validity; every detected plate box is returned, including false positives.
+- Weights are published on Hugging Face for the demo only (not a general release, none in this repo); no fetched dataset. A free hosted demo exists (see top). Single-crop mode does not establish legal plate validity; every detected plate box is returned, including false positives.
 - Arabic aliases were reviewed against original training annotations, but recognition errors remain.
 - Verified on Linux; the CI container is a CLI smoke image without Ultralytics or weights and does not validate real OCR inference. Free hosted CI only, no published artifacts.
 - Ultralytics 8.3.0 is AGPL-3.0 with its own model-licensing conditions; this repository's MIT notice does not override them (`docs/provenance.md`).
