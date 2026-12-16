@@ -46,9 +46,13 @@ Modes: for full vehicle photos use `--auto-crop`; for images that are already pl
 
 A free Streamlit demo runs the maintainer's character reader on top of a public plate detector: https://egyptian-plate-reader-demo-eksfqeia4dqpr6pmdat9no.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/egyptian-plate-reader-demo). The reader weights are hosted for demo use only at https://huggingface.co/muhamedkhaleed/egyptian-plate-reader. The demo first finds the plate with `Koushim/yolov8-license-plate-detection` (MIT, loaded at runtime from Hugging Face), crops it, then reads it. If no plate box is found, it reads the whole image.
 
+![Live demo reading a real Egyptian private plate: ٣٩٥ and ن ط ب, with per-character boxes](docs/figures/plate-clean-read.png)
+
+A correct read from the live demo, on a photo of a real Egyptian private plate ([public domain](https://commons.wikimedia.org/wiki/File:License_plate_Egypt_private.jpg), Wikimedia Commons) that is already cropped tight to the plate. The reader returns `٣٩٥` and the letters `ن ط ب`, exactly what the plate says (`395` / `N T B` on its Latin strip), with 0.79-0.86 confidence on each character.
+
 ![Live demo on a real car photo: detector box, crop, and the characters it read](docs/figures/plate-demo-output.png)
 
-Screenshot of the live demo on a public photo of a car in Egypt ([Nasr 125, CC BY 2.0](https://commons.wikimedia.org/wiki/File:Nasr_125.jpg), Wikimedia Commons): the detector boxed the rear plate, cropped it, and the reader returned `٢٩٩` with no letters, where the plate reads `٥٠٥٩٩` with its Arabic letters. One real example on a photo the model never trained on, not a guarantee of accuracy.
+The same demo on a public photo of a car in Egypt ([Nasr 125, CC BY 2.0](https://commons.wikimedia.org/wiki/File:Nasr_125.jpg), Wikimedia Commons): the detector boxed the rear plate, cropped it, and the reader returned `٢٩٩` with no letters, where the plate reads `٥٠٥٩٩` with its Arabic letters. **It does not read every plate correctly:** in a spot check of 14 uploads from 12 public photos (whole cars and plate close-ups), the clean plate crop above was the only fully correct read; three returned nothing at all and the rest came back partial or wrong.
 
 The app source is in [`demo/`](demo/) in this repository. Run it yourself:
 
