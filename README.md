@@ -10,6 +10,10 @@ YOLO-based reading of Egyptian license plates: a public plate detector for local
 - The pre-cleanup notebook reported detection validation mAP@0.5 ~0.886 and mAP@0.5:0.95 ~0.543 on 341 images. These were not rerun and are detection metrics, not recognition accuracy. No "94% recognition" claim is made.
 - Offline package tests and CPU inference with the original checkpoint are verified; a synthetic-plates plumbing demo trains and reads end to end but does not read real plates (3/21 characters synthetic-to-real, `docs/synthetic500.md`).
 
+![Recorded whole-plate exact reads](docs/figures/plate-exact-reads.png)
+
+The two image-level runs quoted above, drawn out: 119 of 238 plate-crop test images read exactly right in direct mode, 126 of 170 full vehicle photos in `--auto-crop` mode. The test images overlap the training photos, so this is in-sample-leaning evidence, not held-out accuracy.
+
 ## Quickstart
 
 Needs Python 3.11 or 3.12 (`uv sync --python 3.11 --locked --extra inference --extra dev`), ~2 GB RAM, internet for the first install/downloads.
@@ -41,6 +45,17 @@ Modes: for full vehicle photos use `--auto-crop`; for images that are already pl
 ## Hosted demo (weights for demo use)
 
 A free Streamlit demo runs the maintainer's character reader on top of a public plate detector: https://egyptian-plate-reader-demo-eksfqeia4dqpr6pmdat9no.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/egyptian-plate-reader-demo). The reader weights are hosted for demo use only at https://huggingface.co/muhamedkhaleed/egyptian-plate-reader. The demo first finds the plate with `Koushim/yolov8-license-plate-detection` (MIT, loaded at runtime from Hugging Face), crops it, then reads it. If no plate box is found, it reads the whole image.
+
+The app source is in [`demo/`](demo/) in this repository. Run it yourself:
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -e .                        # this project: the package the app calls
+pip install -r demo/requirements.txt     # streamlit, torch, ultralytics, opencv, pillow
+streamlit run demo/app.py
+```
+
+On a headless Linux box install the OpenCV system libraries first: `sudo apt-get install -y libgl1 libglib2.0-0`. First start downloads the reader weights, so it takes a minute.
 
 Honest check of this pipeline: 38 clear front or rear photos of Egyptian cars from the public Kaggle set "Egyptian Cars Plates" (Apache-2.0). The detector boxed the right plate in 29, found no box in 3, and boxed a wrong object (badge, logo) in 6. The reader then read the whole plate exactly right in about 8. The test set is front and rear views by design (the intended camera setup); side views, small, dark or far plates mostly fail. These photos may overlap the reader's training data, so the numbers are optimistic, not held-out accuracy. The reader outputs characters in right-to-left logical order; the demo shows the number in printed left-to-right order.
 
