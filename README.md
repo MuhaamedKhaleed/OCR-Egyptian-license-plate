@@ -46,6 +46,10 @@ Modes: for full vehicle photos use `--auto-crop`; for images that are already pl
 
 A free Streamlit demo runs the maintainer's character reader on top of a public plate detector: https://egyptian-plate-reader-demo-eksfqeia4dqpr6pmdat9no.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/egyptian-plate-reader-demo). The reader weights are hosted for demo use only at https://huggingface.co/muhamedkhaleed/egyptian-plate-reader. The demo first finds the plate with `Koushim/yolov8-license-plate-detection` (MIT, loaded at runtime from Hugging Face), crops it, then reads it. If no plate box is found, it reads the whole image.
 
+![Live demo reading a plate from the built-in example photo](docs/figures/plate-demo-output.png)
+
+Screenshot of the live demo after pressing `example-1`: the detector found no plate box, so the reader ran on the whole image and returned `١` with letters `ع ب`. The example photo is a tight plate crop, so this shows the reader path only, not detection on a full car photo.
+
 The app source is in [`demo/`](demo/) in this repository. Run it yourself:
 
 ```sh
